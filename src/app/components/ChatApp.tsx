@@ -51,6 +51,7 @@ const copy = {
     signIn: 'ログイン', signInDescription: '管理者が作成したアカウントを使用してください。',
     userId: 'ユーザーID', password: 'パスワード', signingIn: 'ログイン中...',
     invalidCredentials: 'ユーザーIDまたはパスワードが正しくありません。',
+    apiConfigurationMissing: 'API接続先が未設定です。Netlify の NEXT_PUBLIC_API_URL を設定してください。',
     apiUnavailable: 'APIに接続できません。バックエンドを確認してください。',
     invalidResponse: 'APIの応答が正しくありません。',
     requestFailed: 'リクエストに失敗しました',
@@ -73,6 +74,7 @@ const copy = {
     signIn: 'Sign in', signInDescription: 'Use an account created by an administrator.',
     userId: 'User ID', password: 'Password', signingIn: 'Signing in...',
     invalidCredentials: 'Invalid user ID or password.',
+    apiConfigurationMissing: 'The API URL is not configured. Set NEXT_PUBLIC_API_URL in Netlify.',
     apiUnavailable: 'Could not reach the API. Check the backend connection.',
     invalidResponse: 'The API returned an invalid response.',
     requestFailed: 'Request failed',
@@ -225,6 +227,8 @@ export default function ChatApp() {
       const code = error instanceof Error ? error.message : 'INVALID_RESPONSE';
       setAuthError(code === 'INVALID_CREDENTIALS'
         ? t.invalidCredentials
+        : code === 'API_URL_NOT_CONFIGURED'
+          ? t.apiConfigurationMissing
         : code === 'INVALID_RESPONSE'
           ? t.invalidResponse
           : code.startsWith('REQUEST_FAILED')

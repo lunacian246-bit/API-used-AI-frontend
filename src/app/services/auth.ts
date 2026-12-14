@@ -16,14 +16,16 @@ export type AuthTokens = {
 
 const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
 const API_URL = configuredApiUrl
-  ? configuredApiUrl.replace(/\/$/, '')
+  ? (/^https?:\/\//i.test(configuredApiUrl)
+      ? configuredApiUrl
+      : `https://${configuredApiUrl}`).replace(/\/+$/, '')
   : process.env.NODE_ENV === 'development'
     ? 'http://localhost:8000'
     : '';
 
 const requireApiUrl = () => {
   if (!API_URL) {
-    throw new Error('NEXT_PUBLIC_API_URL is not configured.');
+    throw new Error('API_URL_NOT_CONFIGURED');
   }
 };
 
